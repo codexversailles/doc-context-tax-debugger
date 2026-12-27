@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "doc-context-tax-debugger"
+version = "0.1.0"
+description = "From-scratch pure-Python byte-level BPE and document sanitizer workbench quantifying PDF/OCR/email context window token waste."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "regex>=2024.5.15",
+    "PyMuPDF>=1.24.0",
+    "pdfplumber>=0.11.0",
+    "pypdf>=4.2.0",
+    "streamlit>=1.36.0",
+    "rich>=13.7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
