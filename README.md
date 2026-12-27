@@ -6,7 +6,7 @@ A from-scratch, pure-Python byte-level **Byte-Pair Encoding (BPE)** engine and d
 
 ## Pipeline Overview
 
-![Document Sanitization and Context Tax Pipeline](docs/charts/pipeline_architecture.svg)
+![Document sanitization and BPE measurement pipeline](docs/charts/pipeline_v2.svg)
 
 ## Purpose
 
@@ -21,7 +21,7 @@ This repository trains a transparent byte-level BPE tokenizer from scratch (**pu
 
 ## Live Benchmark Results
 
-![Raw vs Cleaned Tokens Across Enron Emails and DocLayNet PDFs](docs/charts/context_tax_savings.svg)
+![Tokens before vs after sanitization](docs/charts/tokens_v2.svg)
 
 Evaluated on real sample slices from [`corbt/enron-emails`](https://huggingface.co/datasets/corbt/enron-emails) (40 emails) and [`docling-project/DocLayNet-v1.2`](https://huggingface.co/datasets/docling-project/DocLayNet-v1.2) (12 digital PDFs + `pdf_cells` JSON) using our pure-Python `ByteLevelBPE` (`vocab_size=1024`):
 
@@ -42,7 +42,7 @@ Evaluated on real sample slices from [`corbt/enron-emails`](https://huggingface.
 
 ### 3. Multilingual Fragmentation Check (English vs. Tagalog & Cebuano)
 
-![Multilingual Tokenization Tax: English vs Tagalog and Cebuano](docs/charts/multilingual_tax.svg)
+![Multilingual parallel sentence comparison](docs/charts/multilingual_v2.svg)
 
 | Language | Tokens | Fertility (tok/word) | UTF-8 Bytes/Tok | Single-Byte Fallback % | Tax vs. English |
 | :--- | ---: | ---: | ---: | ---: | ---: |
