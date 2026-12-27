@@ -1,38 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="940" height="210" viewBox="0 0 940 210" role="img" aria-label="Document Context Tax Debugger Pipeline">
-<rect width="940" height="210" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
-<text x="470.0" y="30" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#1f2328">Document Sanitization &amp; Context Tax Pipeline</text>
-<rect x="28" y="60" width="165" height="96" rx="8" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
-<text x="110.5" y="84" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1f2328">1. Raw Sources</text>
-<text x="110.5" y="108" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636e">Enron Emails</text>
-<text x="110.5" y="125" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636e">DocLayNet-v1.2 PDFs</text>
-<text x="110.5" y="142" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636e">User Uploads</text>
-<rect x="225" y="60" width="175" height="96" rx="8" fill="#fff8c5" stroke="#9a6700" stroke-width="1.5"/>
-<text x="312.5" y="84" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1f2328">2. PDF Extractors</text>
-<text x="312.5" y="108" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636e">PyMuPDF (ProcessPool)</text>
-<text x="312.5" y="125" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636e">pdfplumber (tables)</text>
-<text x="312.5" y="142" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636e">pypdf (pure Python)</text>
-<rect x="432" y="60" width="200" height="96" rx="8" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/>
-<text x="532.0" y="84" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1f2328">3. Filewell Sanitizers</text>
-<text x="532.0" y="108" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636e">Headers / Footers</text>
-<text x="532.0" y="125" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636e">Email Quotes &amp; MIME</text>
-<text x="532.0" y="142" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636e">De-hyphen + Tables</text>
-<rect x="664" y="60" width="125" height="96" rx="8" fill="#fbefff" stroke="#8250df" stroke-width="1.5"/>
-<text x="726.5" y="84" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1f2328">4. Pure BPE</text>
-<text x="726.5" y="108" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636e">Byte-level</text>
-<text x="726.5" y="125" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636e">vocab = 1,024</text>
-<text x="726.5" y="142" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636e">Merge trace</text>
-<rect x="821" y="60" width="92" height="96" rx="8" fill="#ffebe9" stroke="#cf222e" stroke-width="1.5"/>
-<text x="867.0" y="84" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1f2328">5. Metrics</text>
-<text x="867.0" y="108" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636e">Tokens saved</text>
-<text x="867.0" y="125" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636e">Bytes/tok</text>
-<text x="867.0" y="142" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636e">EN/TL/CEB</text>
-<line x1="195" y1="108" x2="219" y2="108" stroke="#57606a" stroke-width="2"/>
-<polygon points="217,103 224,108 217,113" fill="#57606a"/>
-<line x1="402" y1="108" x2="426" y2="108" stroke="#57606a" stroke-width="2"/>
-<polygon points="424,103 431,108 424,113" fill="#57606a"/>
-<line x1="634" y1="108" x2="658" y2="108" stroke="#57606a" stroke-width="2"/>
-<polygon points="656,103 663,108 656,113" fill="#57606a"/>
-<line x1="791" y1="108" x2="815" y2="108" stroke="#57606a" stroke-width="2"/>
-<polygon points="813,103 820,108 813,113" fill="#57606a"/>
-<text x="470.0" y="186" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636e">Contracts exported to contracts/text_sanitizer_rules.json (Rust regex-crate compatible) + 10 golden test vectors</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="178" viewBox="0 0 920 178" role="img" aria-label="Document sanitization and BPE measurement pipeline">
+<rect width="920" height="178" fill="#ffffff"/>
+<text x="24" y="28" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#111827">Pipeline</text>
+<text x="86" y="28" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#6b7280">Raw extraction to Rust-portable sanitizer contracts and pure-Python BPE counts</text>
+<line x1="24" y1="40" x2="896" y2="40" stroke="#e5e7eb" stroke-width="1"/>
+<rect x="24" y="58" width="156" height="86" rx="3" fill="#fafafa" stroke="#d1d5db" stroke-width="1"/>
+<text x="36" y="79" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#6b7280">01</text>
+<text x="54" y="79" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">Inputs</text>
+<line x1="36" y1="88" x2="168" y2="88" stroke="#e5e7eb" stroke-width="1"/>
+<text x="36" y="105" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#4b5563">Enron emails (40)</text>
+<text x="36" y="120" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#4b5563">DocLayNet PDFs (12)</text>
+<text x="36" y="135" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#4b5563">pdf_cells JSON</text>
+<line x1="183" y1="101.0" x2="199" y2="101.0" stroke="#6b7280" stroke-width="1.2"/>
+<polyline points="195,97.5 199,101.0 195,104.5" fill="none" stroke="#6b7280" stroke-width="1.2"/>
+<rect x="203" y="58" width="156" height="86" rx="3" fill="#fafafa" stroke="#d1d5db" stroke-width="1"/>
+<text x="215" y="79" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#6b7280">02</text>
+<text x="233" y="79" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">Extract</text>
+<line x1="215" y1="88" x2="347" y2="88" stroke="#e5e7eb" stroke-width="1"/>
+<text x="215" y="105" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#4b5563">PyMuPDF (proc pool)</text>
+<text x="215" y="120" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#4b5563">pdfplumber (tables)</text>
+<text x="215" y="135" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#4b5563">pypdf</text>
+<line x1="362" y1="101.0" x2="378" y2="101.0" stroke="#6b7280" stroke-width="1.2"/>
+<polyline points="374,97.5 378,101.0 374,104.5" fill="none" stroke="#6b7280" stroke-width="1.2"/>
+<rect x="382" y="58" width="156" height="86" rx="3" fill="#fafafa" stroke="#d1d5db" stroke-width="1"/>
+<text x="394" y="79" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#6b7280">03</text>
+<text x="412" y="79" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">Sanitize</text>
+<line x1="394" y1="88" x2="526" y2="88" stroke="#e5e7eb" stroke-width="1"/>
+<text x="394" y="105" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#4b5563">Headers &amp; footers</text>
+<text x="394" y="120" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#4b5563">MIME / quote chains</text>
+<text x="394" y="135" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#4b5563">De-hyphen &amp; tables</text>
+<line x1="541" y1="101.0" x2="557" y2="101.0" stroke="#6b7280" stroke-width="1.2"/>
+<polyline points="553,97.5 557,101.0 553,104.5" fill="none" stroke="#6b7280" stroke-width="1.2"/>
+<rect x="561" y="58" width="156" height="86" rx="3" fill="#fafafa" stroke="#d1d5db" stroke-width="1"/>
+<text x="573" y="79" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#6b7280">04</text>
+<text x="591" y="79" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">Tokenize</text>
+<line x1="573" y1="88" x2="705" y2="88" stroke="#e5e7eb" stroke-width="1"/>
+<text x="573" y="105" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#4b5563">Byte-level BPE</text>
+<text x="573" y="120" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#4b5563">vocab = 1,024</text>
+<text x="573" y="135" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#4b5563">Merge trace</text>
+<line x1="720" y1="101.0" x2="736" y2="101.0" stroke="#6b7280" stroke-width="1.2"/>
+<polyline points="732,97.5 736,101.0 732,104.5" fill="none" stroke="#6b7280" stroke-width="1.2"/>
+<rect x="740" y="58" width="156" height="86" rx="3" fill="#fafafa" stroke="#d1d5db" stroke-width="1"/>
+<text x="752" y="79" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#6b7280">05</text>
+<text x="770" y="79" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">Measure</text>
+<line x1="752" y1="88" x2="884" y2="88" stroke="#e5e7eb" stroke-width="1"/>
+<text x="752" y="105" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#4b5563">Tokens saved</text>
+<text x="752" y="120" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#4b5563">UTF-8 bytes / tok</text>
+<text x="752" y="135" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#4b5563">EN / TL / CEB</text>
+<text x="24" y="166" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#6b7280">contracts/text_sanitizer_rules.json (Rust regex-crate compatible) · contracts/sanitizer_cases.json (10 golden cases)</text>
 </svg>
