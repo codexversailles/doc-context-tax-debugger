@@ -6,7 +6,19 @@ A from-scratch, pure-Python byte-level **Byte-Pair Encoding (BPE)** engine and d
 
 ## Pipeline Overview
 
-![Document Sanitization and Context Tax Pipeline](docs/charts/pipeline_architecture.svg)
+```text
++--------------------+    +----------------------+    +-----------------------+    +--------------+    +---------------+
+|   1. Raw Sources   |    |  2. PDF Extractors   |    | 3. Filewell Sanitizers|    | 4. Pure BPE  |    |  5. Metrics   |
++--------------------+    +----------------------+    +-----------------------+    +--------------+    +---------------+
+| Enron Emails (40)  |--->| PyMuPDF (ProcessPool)|--->| Headers & Footers     |--->| Byte-level   |--->| Tokens saved  |
+| DocLayNet PDFs (12)|    | pdfplumber (tables)  |    | Email Quotes & MIME   |    | vocab=1,024  |    | Bytes / token |
+| User Uploads       |    | pypdf (pure Python)  |    | De-hyphen + Tables    |    | Merge trace  |    | EN / TL / CEB |
++--------------------+    +----------------------+    +-----------------------+    +--------------+    +---------------+
+                                                                 |
+                                                                 v
+                                    contracts/text_sanitizer_rules.json (Rust regex-safe)
+                                    contracts/sanitizer_cases.json (10 golden vectors)
+```
 
 ## Purpose
 
@@ -21,7 +33,24 @@ This repository trains a transparent byte-level BPE tokenizer from scratch (**pu
 
 ## Live Benchmark Results
 
-![Raw vs Cleaned Tokens Across Enron Emails and DocLayNet PDFs](docs/charts/context_tax_savings.svg)
+```text
+RAW vs. CLEANED TOKENS (Pure-Python BPE, vocab=1,024)
+---------------------------------------------------------------------------
+Enron (40 emails)     RAW   [##############################] 31,401
+                      CLEAN [###                           ]  2,994  (-90.5%)
+
+PyMuPDF (12 PDFs)     RAW   [###############               ] 16,158
+                      CLEAN [#############                 ] 13,500  (-16.4%)
+
+pdfplumber (12 PDFs)  RAW   [###############               ] 15,645
+                      CLEAN [############                  ] 12,974  (-17.1%)
+
+pypdf (12 PDFs)       RAW   [###############               ] 15,930
+                      CLEAN [#############                 ] 13,304  (-16.5%)
+
+pdf_cells JSON (12)   RAW   [##############                ] 15,173
+                      CLEAN [############                  ] 12,620  (-16.8%)
+```
 
 Evaluated on real sample slices from [`corbt/enron-emails`](https://huggingface.co/datasets/corbt/enron-emails) (40 emails) and [`docling-project/DocLayNet-v1.2`](https://huggingface.co/datasets/docling-project/DocLayNet-v1.2) (12 digital PDFs + `pdf_cells` JSON) using our pure-Python `ByteLevelBPE` (`vocab_size=1024`):
 
@@ -42,7 +71,15 @@ Evaluated on real sample slices from [`corbt/enron-emails`](https://huggingface.
 
 ### 3. Multilingual Fragmentation Check (English vs. Tagalog & Cebuano)
 
-![Multilingual Tokenization Tax: English vs Tagalog and Cebuano](docs/charts/multilingual_tax.svg)
+```text
+TOKENS (lower is better)                  UTF-8 BYTES / TOKEN (higher is better)
+--------------------------------------    --------------------------------------
+English  [##########         ] 48 (1.00x) English  [##################  ] 3.125
+Tagalog  [###################] 92 (1.92x) Tagalog  [##########          ] 1.707
+Cebuano  [################## ] 90 (1.88x) Cebuano  [#########           ] 1.633
+
+Single-byte fallback %:  English 20.8%  |  Tagalog 41.3%  |  Cebuano 46.7%
+```
 
 | Language | Tokens | Fertility (tok/word) | UTF-8 Bytes/Tok | Single-Byte Fallback % | Tax vs. English |
 | :--- | ---: | ---: | ---: | ---: | ---: |
