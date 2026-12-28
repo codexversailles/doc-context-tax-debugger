@@ -1,4 +1,11 @@
 from bpe_tax.bpe import ByteLevelBPE, ChunkTrace, MergeStep, PRETOKENIZE_PATTERN
+from bpe_tax.tokenizer_io import (
+    DEFAULT_CONTRACTS_DIR,
+    SPECIAL_TOKEN_NAMES,
+    SharedTokenizer,
+    build_special_tokens,
+    train_bpe_indexed,
+)
 from bpe_tax.cleaners import (
     DEFAULT_RULES_PATH,
     SanitizeReport,
@@ -35,6 +42,7 @@ __all__ = [
     "ByteLevelBPE",
     "ChunkTrace",
     "ContextTaxReport",
+    "DEFAULT_CONTRACTS_DIR",
     "DEFAULT_RULES_PATH",
     "DEFAULT_TRAINING_CORPUS",
     "MULTILINGUAL_PARALLEL_SAMPLES",
@@ -42,13 +50,16 @@ __all__ = [
     "MultilingualRow",
     "PRETOKENIZE_PATTERN",
     "PdfExtractionResult",
+    "SPECIAL_TOKEN_NAMES",
     "SUPPORTED_ENGINES",
     "SanitizeReport",
     "SanitizerRules",
+    "SharedTokenizer",
     "StageDelta",
     "TokenChip",
     "annotate_tokens",
     "batch_extract_folder",
+    "build_special_tokens",
     "collapse_whitespace",
     "compare_raw_vs_clean",
     "dehyphenate_line_wraps",
@@ -61,4 +72,5 @@ __all__ = [
     "sanitize_text",
     "strip_email_noise",
     "strip_repeated_headers_footers",
+    "train_bpe_indexed",
 ]

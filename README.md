@@ -55,10 +55,14 @@ Evaluated on real sample slices from [`corbt/enron-emails`](https://huggingface.
 > **PyMuPDF (`pymupdf` / `fitz`) does not support multithreading inside a single process.**  
 > Sharing or opening PDF documents across Python threads (`ThreadPoolExecutor`) can corrupt MuPDF's underlying C state or crash the process. When batch-scanning a folder of PDFs, always isolate work in **separate worker processes** via `concurrent.futures.ProcessPoolExecutor` (implemented in `src/bpe_tax/pdf_extract.py:batch_extract_folder`).
 
-## Filewell Rust Handoff
+## Shared Tokenizer & Rust Handoff Contracts
 
-- [`contracts/text_sanitizer_rules.json`](contracts/text_sanitizer_rules.json) defines the exact stage order, thresholds, and regex patterns using **Rust `regex`-crate-compatible linear-time syntax** (verified by `tests/test_cleaners_contracts.py` to contain zero PCRE lookarounds or backreferences).
-- [`contracts/sanitizer_cases.json`](contracts/sanitizer_cases.json) provides 10 golden input/output contract vectors covering line-wrap de-hyphenation (including compound-prefix preservation), Enron headers & quote chains, repeated multi-page headers/footers, ASCII/dot-leader table normalization, and combined messy documents so Filewell's Rust pre-index pipeline can assert byte-for-byte parity.
+This repository exports both the deterministic text sanitizer contracts and the **shared 4,096-vocab byte-level BPE tokenizer** (`uint16`-safe, zero pretrained weights) consumed by downstream retrieval, classification, and tiny action-LM repos and a single Rust lookup-table tokenizer:
+
+- [`contracts/vocab.json`](contracts/vocab.json) (`181 KB`) — exact `4,096`-token table (`0..255` raw UTF-8 bytes stored as lossless hex, `256..4087` learned BPE merges, `4088..4095` reserved special tokens: `<|pad|>`, `<|bos|>`, `<|eos|>`, `<|sep|>`, `<|doc|>`, `<|query|>`, `<|json|>`, `<|unk|>`), `id_dtype: "uint16"`, and pre-tokenization pattern.
+- [`contracts/merges.txt`](contracts/merges.txt) (`52 KB`) — integer merge rank table (`left_id right_id new_id`, `3,832` merges trained on 240 sanitized Enron emails + 40 DocLayNet `pdf_cells` pages + structured file-routing primitives) so Rust loads the exact merge map without whitespace-escaping pitfalls.
+- [`contracts/text_sanitizer_rules.json`](contracts/text_sanitizer_rules.json) — exact stage order, thresholds, and regex patterns using **Rust `regex`-crate-compatible linear-time syntax** (verified by `tests/test_cleaners_contracts.py` to contain zero PCRE lookarounds or backreferences).
+- [`contracts/sanitizer_cases.json`](contracts/sanitizer_cases.json) — 10 golden input/output contract vectors covering line-wrap de-hyphenation (including compound-prefix preservation), Enron headers & quote chains, repeated multi-page headers/footers, ASCII/dot-leader table normalization, and combined messy documents for byte-for-byte parity testing.
 
 ## Project Layout
 
@@ -66,14 +70,18 @@ Evaluated on real sample slices from [`corbt/enron-emails`](https://huggingface.
 doc-context-tax-debugger/
 ├── src/bpe_tax/
 │   ├── bpe.py          # <250 lines, heavily commented pure-Python + regex byte-level BPE
+│   ├── tokenizer_io.py # SharedTokenizer (uint16 encode/decode, vocab.json + merges.txt IO, indexed BPE trainer)
 │   ├── cleaners.py     # Modular cleaners driven by contracts/text_sanitizer_rules.json
 │   ├── pdf_extract.py  # PyMuPDF, pdfplumber, pypdf + ProcessPoolExecutor batch scanner
 │   └── trace.py        # Context Tax metrics, token chips, Rich tables, EN/TL/CEB check
 ├── app/
 │   └── streamlit_app.py # Visual side-by-side raw vs. cleaned token-boundary inspector
 ├── benchmarks/
-│   └── before_after_tokens.py
+│   ├── before_after_tokens.py
+│   └── export_shared_vocab.py # Trains & exports 4096-vocab contracts/vocab.json + merges.txt
 ├── contracts/
+│   ├── vocab.json
+│   ├── merges.txt
 │   ├── text_sanitizer_rules.json
 │   └── sanitizer_cases.json
 └── tests/
@@ -90,6 +98,12 @@ cd C:\Users\eijoj\.gemini\antigravity\scratch\doc-context-tax-debugger
 
 ```powershell
 pytest -v
+```
+
+### Re-export the shared 4,096-vocab BPE contracts (`vocab.json` + `merges.txt`)
+
+```powershell
+python -m benchmarks.export_shared_vocab --vocab-size 4096
 ```
 
 ### Run the live Enron + DocLayNet-v1.2 benchmark
